@@ -2,7 +2,7 @@
 # يجهّز نسخة الويب في المجلد _site. الاستخدام: web/build.sh <رابط الموقع> <رقم النشر>
 set -euo pipefail
 rm -rf _site && mkdir _site
-cp www/index.html www/questions.js www/config.js www/hero.jpg web/manifest.webmanifest web/sw.js web/advertise.html web/icon-*.png ads.json _site/
+cp www/index.html www/questions.js www/config.js www/hero.jpg web/manifest.webmanifest web/sw.js web/advertise.html web/privacy.html web/icon-*.png ads.json _site/
 cp -r www/fonts _site/fonts
 [ -d ads ] && cp -r ads _site/ads
 sed -i "s#BUILD#$2#" _site/sw.js

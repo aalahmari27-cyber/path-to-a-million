@@ -1,6 +1,10 @@
 name: نشر نسخة الويب
 on:
   workflow_dispatch:
+  # نظام Pages القديم قد ينشر ملف الشرح مكان اللعبة، فنعيد نشر اللعبة بعده
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]
   push:
     branches: [main]
     paths: ['www/**', 'web/**', 'ads.json', 'ads/**', '.github/workflows/web.yml']
@@ -8,7 +12,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
-concurrency: { group: pages, cancel-in-progress: true }
+concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   deploy:
     runs-on: ubuntu-latest

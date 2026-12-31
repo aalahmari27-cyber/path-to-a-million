@@ -1,0 +1,26 @@
+name: فحص بناء آيفون
+# يتأكد من أن مشروع آيفون يُبنى دون أخطاء (على المحاكي). الرفع إلى App Store يحتاج حساب Apple Developer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['www/**', 'ios/**', 'package*.json', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          cp ads.json www/ads.json
+          sed -i '' "s#adsUrl:'[^']*'#adsUrl:'https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}/ads.json'#;s#inviteUrl:'[^']*'#inviteUrl:'https://aalahmari27-cyber.github.io/path-to-a-million/'#" www/config.js
+          grep -q "raw.githubusercontent.com" www/config.js
+      - run: npm ci && npx cap sync ios
+      - working-directory: ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -40
