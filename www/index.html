@@ -5,9 +5,25 @@
 <title>The Path to a Million</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
+/* خط لكل لغة. كلها برخصة OFL المفتوحة، والتراخيص في مجلد fonts */
+@font-face{font-family:'PM Nunito';src:url(fonts/nunito-latin-400.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+@font-face{font-family:'PM Nunito';src:url(fonts/nunito-latin-ext-400.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0;}
+@font-face{font-family:'PM Nunito';src:url(fonts/nunito-cyrillic-400.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'PM Naskh';src:url(fonts/naskh-400.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC;size-adjust:108%;}
+@font-face{font-family:'PM Nastaliq';src:url(fonts/nastaliq-400.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:'PM Baloo';src:url(fonts/baloo-400.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;}
+@font-face{font-family:'PM WenKai';src:url(fonts/wenkai-400.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+3000-303F,U+3400-9FFF,U+FF00-FFEF;}
+@font-face{font-family:'PM Nunito';src:url(fonts/nunito-latin-700.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
+@font-face{font-family:'PM Nunito';src:url(fonts/nunito-latin-ext-700.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0;}
+@font-face{font-family:'PM Nunito';src:url(fonts/nunito-cyrillic-700.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:'PM Naskh';src:url(fonts/naskh-700.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC;size-adjust:108%;}
+@font-face{font-family:'PM Nastaliq';src:url(fonts/nastaliq-700.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC;}
+@font-face{font-family:'PM Baloo';src:url(fonts/baloo-700.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;}
+@font-face{font-family:'PM WenKai';src:url(fonts/wenkai-700.woff2) format('woff2');font-weight:600 900;font-display:swap;unicode-range:U+3000-303F,U+3400-9FFF,U+FF00-FFEF;}
+:root{--s:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic",Roboto,"Noto Sans Arabic","Noto Sans","Segoe UI",Tahoma,sans-serif;--f:'PM Nunito',var(--s)}:lang(ar){--f:'PM Nunito','PM Naskh',var(--s)}:lang(ur){--f:'PM Nunito','PM Nastaliq',var(--s)}:lang(hi){--f:'PM Nunito','PM Baloo',var(--s)}:lang(zh){--f:'PM Nunito','PM WenKai',var(--s)}
 :root{color-scheme:light;--deep:#12343b;--ink:#142a30;--red:#cf3d1a;--gold:#ffc53d;--soft:#edf1ee;--ok:#15803d}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic",Roboto,"Noto Sans Arabic","Noto Sans","Segoe UI",Tahoma,sans-serif;overflow:hidden}
+html,body{height:100%}body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.45 var(--f);overflow:hidden}
 h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.15;font-weight:800}h2{font-size:22px;line-height:1.25;font-weight:700}h3{font-size:16px;font-weight:600}
 button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -28,7 +44,7 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:none;p
 .sheet{flex:1;background:#fff;border-radius:26px 26px 0 0;margin-top:-26px;position:relative;padding:22px 18px 16px;display:flex;flex-direction:column;gap:12px}
 .steps{display:flex;gap:4px}.steps i{flex:1;height:7px;border-radius:4px;background:#d5dedb}.steps .on{background:var(--red)}
 .tabs{display:flex;border-top:1px solid #d5dedb;background:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}.tabs button{flex:1;min-height:58px;font-size:13px;display:grid;place-items:center;align-content:center;gap:2px;color:#4c6268}.tabs [aria-current]{color:var(--red);font-weight:700}.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:16px}.langs button{min-height:56px;border-radius:14px;background:var(--soft);font-size:17px;font-weight:600;border:2px solid transparent}.langs [aria-pressed=true]{border-color:var(--red);background:#fff}
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:16px}.langs button{font-family:'PM Nunito','PM Naskh',var(--s);min-height:56px;border-radius:14px;background:var(--soft);font-size:17px;font-weight:600;border:2px solid transparent}.langs [aria-pressed=true]{border-color:var(--red);background:#fff}
 .ban{flex:none;height:66px;background:#fff;display:flex;align-items:center;position:relative;overflow:hidden;color:var(--ink);text-decoration:none}.ban img{width:100%;height:100%;object-fit:cover}.ban div{padding:4px 16px;flex:1;font-size:14px;line-height:1.3}.ban div b{display:block;font-size:16px}
 .tag{position:absolute;top:4px;inset-inline-end:4px;background:var(--ink);color:#fff;font-size:13px;line-height:1;padding:4px 7px;border-radius:6px;z-index:1}
 .play{background:var(--deep);color:#fff;flex:1;display:flex;flex-direction:column;overflow-y:auto}
@@ -61,6 +77,9 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:none;p
 .qks{display:flex;flex-wrap:wrap;gap:8px}.qks button{min-height:44px;padding:6px 13px;border-radius:22px;background:var(--deep);color:#fff;font-weight:600;font-size:14px}.rd{background:var(--soft);border-radius:14px;padding:10px 14px;display:grid;gap:4px;text-align:start}.rd div{display:flex;justify-content:space-between;gap:10px}.rd b{font-variant-numeric:tabular-nums}
 .two{border-top:1px solid #d5dedb;padding-top:12px;display:grid;gap:8px}
 .sec{margin-top:26px}.msg{min-height:24px;font-weight:600;margin-top:8px}
+/* النستعليق أطول من بقية الخطوط */
+:lang(ur) body,:lang(ur) h1,:lang(ur) h2,:lang(ur) h3,:lang(ur) .btn,:lang(ur) .opts button,:lang(ur) .help button,:lang(ur) .lvl{line-height:1.75}:lang(ur) h1{font-size:28px}:lang(ur) h2{font-size:20px}:lang(ur) .opts button,:lang(ur) .btn,:lang(ur) .md{font-size:16px}:lang(ur) .tabs button{font-size:12px;line-height:1.7}
+:lang(ar) h1,:lang(ar) h2{line-height:1.4}:lang(hi) h1,:lang(hi) h2{line-height:1.35}
 </style>
 <div id="app"></div>
 <script src="config.js"></script>
@@ -109,7 +128,7 @@ const live=a=>a.from<=day()&&a.to>=day(),daysLeft=a=>Math.round((new Date(a.to+'
 const digits=v=>String(v??'').replace(/[٠-٩]/g,c=>c.charCodeAt()-1632);
 const wa=v=>{let n=digits(v).replace(/\D/g,'').replace(/^00/,'');if(/^05\d{8}$/.test(n))n='966'+n.slice(1);return n.length>9?'https://wa.me/'+n:''};
 const mail=v=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(v||'')?v:'';
-const pic=a=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a.img||'')?a.img:'';
+const pic=a=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a.img||'')||API&&String(a.img).startsWith(API.url+'/storage/v1/object/public/ads/')&&/^[\w:/.-]+$/.test(a.img)?a.img:'';
 const href=a=>/^https:\/\//.test(a.link||'')?`href="${e(a.link)}" target="_blank" rel="noopener sponsored"`:'';
 const reach=()=>wa(conf.phone)||mail(conf.email);
 const slot=k=>{const l=ads.filter(a=>a.place===k&&live(a));return l.length?l:(window.SAMPLE_ADS||[]).filter(a=>a.place===k)};
@@ -141,6 +160,8 @@ const scene=c=>{const p=PATH[Math.min(c,N)],z=PATH[N];return`<svg class="scene" 
 const scoreT=on=>`<div class="sc">${S.T.map((x,i)=>`<div class="${i===on?'on':''}">${e(x.n)}<b>${fmt(worth(x.c))}</b></div>`).join('')}</div>`;
 const steps=()=>`<div class="steps" aria-hidden="true">${Array.from({length:15},(_,i)=>`<i class="${i<=(prof.level-1)%15?'on':''}"></i>`).join('')}</div>`;
 
+// إن تعذّر تحميل صورة الإعلان دون اتصال نعرض نصه
+app.addEventListener('error',ev=>{const i=ev.target,b=i.tagName==='IMG'&&i.closest('.ban,.full .body,.card');if(b){const d=document.createElement('div');d.textContent=i.alt;i.replaceWith(d)}},true);
 // ---------- لائحة الفائزين: الأعلى نقاطًا أولًا، وعند التعادل الأعلى مستوى ثم الأسبق ----------
 const board=()=>{const mine=players.map(x=>({k:(uid||'')+'_'+x.id,n:x.n,p:x.p,l:x.level,at:x.at,me:x===prof,id:x.id})),ids=new Set(mine.map(x=>x.id));
   return[...mine,...(shared||[]).filter(x=>!(x.u===uid&&ids.has(x.id)))].filter(x=>x.n&&x.p>0&&!blocked.includes(x.k)&&!blocked.includes(x.u||'')&&!hid.includes(x.k)).sort((a,b)=>b.p-a.p||b.l-a.l||a.at-b.at).map((x,i)=>({...x,r:API&&x.me&&i>=100&&myRank>100?myRank:i+1}))};
@@ -152,6 +173,8 @@ const lbRow=x=>`<li class="${x.r<4?'t'+x.r:''} ${x.me?'me':''}" ${x.me?'aria-cur
 const lbList=()=>{const b=board(),top=b.slice(0,100),m=b.find(x=>x.me);if(m&&m.r>100)top.push(m);return top.length?`<ol class="lb">${top.map(lbRow).join('')}</ol>`:`<p style="margin-top:16px">${t('empty')}</p>`};
 const nameBox=()=>`<form class="nm" data-name><input id="nm" maxlength="16" autocomplete="nickname" aria-label="${t('name')}" placeholder="${t('name')}" value="${e(prof.n)}"><button class="btn alt">${t('save')}</button></form>${lbErr?`<p role="alert" style="color:var(--red);font-weight:600">${t(lbErr)}</p>`:''}${shared?`<p style="font-size:13px">${t('pub')}</p>`:''}`;
 // ---------- الدعوة وفريق الأصدقاء ----------
+// قواعد App Store (البند 3.1.3 g) تمنع بيع إعلانات التطبيق خارج نظام Apple، لذلك يختفي الزر في تطبيق آيفون من المتجر
+const IOS=window.Capacitor?.getPlatform?.()==='ios';
 // صفحة المعلنين الخارجية، ملفها web/advertise.html في المستودع
 const ADV=APP?.advUrl||'https://aalahmari27-cyber.github.io/path-to-a-million/advertise.html';
 const INV=APP?(APP.inviteUrl||''):'https://claude.ai/artifact/DEGB4pSdG26Le7675YDaDz';
@@ -176,7 +199,7 @@ lb:()=>`<div class="page pad"><h1>${t('lb')}</h1><p style="margin-top:8px">${t('
 lang:()=>`<div class="page"><div class="hero up" style="height:36%;min-height:220px"></div><div class="sheet" style="min-height:64%"><h1>${t('pick')}</h1><div class="langs">${Object.entries(LG).map(([k,l])=>`<button lang="${k}" data-a="lang" data-x="${k}" aria-pressed="${S.lang===k}">${l.name}</button>`).join('')}</div><p dir="ltr" style="margin-top:auto;font-size:13px;color:#4c6268;text-align:center">Photo: Sylvain Mauroux / Unsplash (edited)</p></div></div>`,
 home:()=>`<div class="page"><div class="home">${banner('home')}<div class="hero"><div class="lvl"><b>${t('level')} ${prof.level}</b>${tier(prof.level)}${prof.n?`<bdi>${e(prof.n)}</bdi>`:''}</div><button class="chip" data-a="tab" data-x="lang" aria-label="${t('langs')}">${LG[S.lang].name}</button></div><div class="sheet"><h1><bdi>${t('app')}</bdi></h1><p>${t('tag')}</p>${steps()}<p style="font-size:14px">${t('goal')}</p><button class="btn main md" data-a="solo">${ic('one')}${t('solo')}</button><button class="btn md ${unread()?'dot':''}" style="background:var(--deep);color:#fff" data-a="tab" data-x="teams">${ic('teams')}${t('wteam')}</button><button data-a="tab" data-x="inv" style="min-height:44px;font-weight:600;text-decoration:underline">${t('inv')}</button>${prof.best?`<p style="text-align:center;font-size:15px">${t('best')}: <b>${fmt(prof.best)}</b></p>`:''}</div></div></div>`+tabs(),
 teams:()=>`<div class="page pad">${friends()}<h1 ${uid?'style="margin-top:26px"':''}>${t('teams')}</h1><p style="margin-block:10px 20px">${t('how')}</p><h3>${t('nteams')}</h3><div class="seg">${[2,3,4].map(n=>`<button data-a="n" data-x="${n}" aria-pressed="${S.n===n}">${n}</button>`).join('')}</div><div class="f">${S.names.slice(0,S.n).map((n,i)=>`<input id="t${i}" data-i="${i}" maxlength="16" aria-label="${t('team')} ${i+1}" placeholder="${t('team')} ${i+1}" value="${e(n)}">`).join('')}</div><h3>${t('rounds')}</h3><div class="seg">${[3,6].map(r=>`<button data-a="rounds" data-x="${r}" aria-pressed="${S.rounds===r}">${r}</button>`).join('')}</div><button class="btn main" data-a="team">${t('begin')}</button></div>`+tabs(),
-ads:()=>{const l=ads.filter(live);return`<div class="page pad"><h1>${t('ads')}</h1>${l.map(a=>`<a class="card" ${href(a)}><span class="tag">${t('ad')}</span>${pic(a)?`<img src="${pic(a)}" alt="">`:''}<div><h3>${e(a.shop)}</h3>${e(a.text)}</div></a>`).join('')||`<p style="margin-top:10px">${t('none')}</p>`}<section class="sec box" style="background:var(--soft)"><h2>${t('adv')}</h2><a class="btn main md" href="${ADV}?lang=${S.lang}" target="_blank" rel="noopener">${t('addad')}${ic('out')}</a><p style="font-size:14px">${t('addx')}</p></section></div>`+tabs()},
+ads:()=>{const l=ads.filter(live);return`<div class="page pad"><h1>${t('ads')}</h1>${l.map(a=>`<a class="card" ${href(a)}><span class="tag">${t('ad')}</span>${pic(a)?`<img src="${pic(a)}" alt="">`:''}<div><h3>${e(a.shop)}</h3>${e(a.text)}</div></a>`).join('')||`<p style="margin-top:10px">${t('none')}</p>`}${IOS?'':`<section class="sec box" style="background:var(--soft)"><h2>${t('adv')}</h2><a class="btn main md" href="${ADV}?lang=${S.lang}" target="_blank" rel="noopener">${t('addad')}${ic('out')}</a><p style="font-size:14px">${t('addx')}</p></section>`}</div>`+tabs()},
 q:()=>{const q=S.q,d=Qd(q.id),solo=S.mode==='solo',who=solo?S:S.T[S.steal??S.turn],total=solo?N:S.T.length*S.rounds,c=who.c,ok=q.done&&q.pick===0;
 return banner('between')+`<div class="play"><div class="bar0"><button class="ic" data-a="tab" data-x="home" aria-label="${t('home')}">${ic('x')}</button><span>${S.i+1} / ${total}</span><button class="ic" data-a="snd" aria-label="sound" aria-pressed="${S.snd}">${ic(S.snd?'on':'off')}</button></div>${solo?'':scoreT(S.steal??S.turn)}${scene(c)}<div class="time"><i id="bar" style="width:${q.left/q.total*100}%"></i></div>
 <div class="qs"><div class="worth">${solo?'':`<span>${t(S.steal==null?'turn':'steal')}: ${e(who.n)}</span>`}<b>${fmt(worth(q.done?c:c+1))}</b><span id="sec">${Math.ceil(q.left)}</span></div><h2>${e(d.q)}</h2><div class="opts">${q.o.map((o,i)=>{const h=q.hide.includes(o),k=q.done?(o===0?'r':o===q.pick?'w':'off'):h?'off':'';return`<button class="${k}" data-a="ans" data-x="${o}" ${q.done||h?'disabled':''}><b>${i+1}</b><span dir="auto">${e(d.o[o])}</span>${q.vote&&q.vote[o]!=null?`<i class="vt" style="--v:${q.vote[o]}%"><u></u>${q.vote[o]}%</i>`:''}</button>`}).join('')}</div>
@@ -328,8 +351,10 @@ setInterval(()=>{const n=Date.now(),dt=Math.min(n-last,500)/1000;last=n;if(docum
   document.getElementById('bar').style.width=S.q.left/S.q.total*100+'%';document.getElementById('sec').textContent=Math.ceil(S.q.left)},200);
 const fresh=()=>{preload();if(S.v==='boss')list();else if(S.v==='home'||S.v==='ads')redraw()};
 (async()=>{
-  if(APP){const put=j=>{ads=(j.ads||[]).map((a,i)=>({...a,id:'a'+i}));conf=j.settings||{};fresh()},old=load('mt-ads',null);if(old)put(old);
-    try{const j=await(await fetch(APP.adsUrl,{cache:'no-store'})).json();save('mt-ads',j);put(j)}catch{}return}
+  if(APP){const put=j=>{ads=[...(j.ads||[]).map((a,i)=>({...a,id:'a'+i})),...(j.paid||[]).map(a=>({...a,id:'p'+a.id}))];conf=j.settings||{};fresh()},old=load('mt-ads',null);if(old)put(old);
+    const j=load('mt-ads',null)||{};try{const n=await(await fetch(APP.adsUrl,{cache:'no-store'})).json();j.ads=n.ads;j.settings=n.settings}catch{}
+    // الإعلانات المدفوعة التي نشرها الخادم بعد الفحص وتأكيد الدفع
+    if(API)try{const x=await rpc('g_ads');if(Array.isArray(x))j.paid=x}catch{}save('mt-ads',j);put(j);return}
   try{dbx=await window.claude?.use?.('db');if(!dbx)return;const u=await window.claude.use('user');boss=!!(await u?.isOwner?.()||await u?.canEdit?.());
   dbx.collection('ads').onSnapshot(q=>{ads=q.docs.map(d=>({...d.data(),id:d.id}));fresh()},()=>{});
   dbx.doc('settings/ads').onSnapshot(d=>{conf=d.exists?d.data():{};if(S.v==='boss'){if(!document.activeElement?.dataset?.g){S.conf={...BASE,...Object.fromEntries(Object.entries(conf).filter(x=>x[1]))};for(const i of app.querySelectorAll('[data-g]'))i.value=S.conf[i.dataset.g]??''}}else{S.conf=null;fresh()}},()=>{});

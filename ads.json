@@ -1,4 +1,10 @@
 {
- "settings": {"phone": "", "email": "", "home": "", "between": "", "result": ""},
+ "settings": {
+  "phone": "",
+  "email": "",
+  "home": "",
+  "between": "",
+  "result": ""
+ },
  "ads": []
 }
