@@ -1,15 +1,12 @@
 name: نشر نسخة الويب
 on:
   workflow_dispatch:
-  # نظام Pages القديم قد ينشر ملف الشرح مكان اللعبة، فنعيد نشر اللعبة بعده
-  workflow_run:
-    workflows: ['pages build and deployment']
-    types: [completed]
   push:
     branches: [main]
     paths: ['www/**', 'web/**', 'ads.json', 'ads/**', '.github/workflows/web.yml']
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency: { group: pages, cancel-in-progress: false }
@@ -22,6 +19,14 @@ jobs:
       - id: p
         uses: actions/configure-pages@v5
       - run: bash web/build.sh "${{ steps.p.outputs.base_url }}/" "${{ github.run_number }}"
+      # نظام Pages القديم قد ينشر ملف الشرح مكان اللعبة، فننتظر انتهاءه ثم ننشر بعده
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          sleep 15
+          for i in $(seq 30); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" --jq '[.workflow_runs[]|select(.status!="completed")]|length') || n=0
+            [ "$n" = 0 ] && break; sleep 8
+          done
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
       - id: d
