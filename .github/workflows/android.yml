@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths-ignore: ['ads.json', 'ads/**', 'README.md']
+    paths-ignore: ['ads.json', 'ads/**', 'README.md', 'web/**', '.github/workflows/web.yml']
 permissions:
   contents: read
 jobs:

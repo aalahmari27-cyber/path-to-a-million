@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أعلن معنا: الطريق إلى المليون</title>
+<style>
+:root{--deep:#12343b;--red:#cf3b1a;--soft:#ebf0ed;--ink:#12262b;--line:#d5dedb}*{box-sizing:border-box;margin:0}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:#fff}
+header{background:#8fa9b8 url(hero.jpg) 50% 60%/cover;min-height:240px;padding:16px;display:flex;justify-content:flex-end;align-items:flex-start}
+header button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:inherit;font-weight:600}
+main{max-width:640px;margin:-26px auto 0;background:#fff;border-radius:26px 26px 0 0;padding:26px 18px 40px;position:relative;display:grid;gap:28px}
+h1{font-size:30px;line-height:1.25}h2{font-size:21px;margin-bottom:10px}section{min-width:0}
+.sp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-top:1px solid var(--line)}.sp b{font-size:17px}.sp small{font-size:14px;color:#4c6268;grid-column:1}.sp .p{grid-row:1/3;grid-column:2;align-self:center;text-align:end;font-weight:800;font-size:20px;line-height:1.2}.sp .p i{display:block;font:400 13px system-ui}
+form{display:grid;gap:14px}label{font-weight:600;font-size:15px;display:grid;gap:4px}
+input,select,textarea{width:100%;min-height:50px;padding:10px 12px;font:16px system-ui;border:1.5px solid #8fa09f;border-radius:12px;background:#fff;color:var(--ink)}textarea{min-height:84px}
+.btn{min-height:54px;border:0;border-radius:14px;font:700 17px system-ui;color:#fff;background:var(--red);padding:10px 18px}.btn.b{background:var(--deep)}[hidden]{display:none!important}
+.n{background:#fff4d6;color:#6d2a0c;border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px}
+:focus-visible{outline:3px solid #f0ad1c;outline-offset:2px}
+</style></head><body>
+<header><button type="button" id="lg"></button></header>
+<main><div><h1 data-t="h"></h1><p data-t="s" style="margin-top:8px"></p></div>
+<section><h2 data-t="sp"></h2><div id="sps"></div></section>
+<section><h2 data-t="rq"></h2><form id="f">
+<label><span data-t="shop"></span><input name="shop" required maxlength="40" autocomplete="organization"></label>
+<label><span data-t="space"></span><select name="space"></select></label>
+<label><span data-t="text"></span><textarea name="text" maxlength="120"></textarea></label>
+<label><span data-t="link"></span><input name="link" type="url" placeholder="https://" dir="ltr"></label>
+<p data-t="file" style="font-size:15px"></p>
+<button class="btn" id="wa" hidden>WhatsApp</button><button class="btn b" id="ml" hidden data-t="mail"></button>
+<p class="n" id="no" hidden data-t="no"></p></form></section>
+<section><h2 data-t="pol"></h2><p data-t="polt"></p></section></main>
+<script>
+const X={ar:{h:'أعلن في «الطريق إلى المليون»',s:'لعبة أسئلة عامة بـ12 لغة. يظهر إعلانك للاعبين، والضغط عليه يفتح موقعك.',sp:'المساحات والأسعار',m:'ريال شهريًا',a:['أعلى الصفحة الرئيسية','أعلى الأسئلة','بعد كل مرحلة'],d:['صورة 1200 × 220','صورة 1200 × 220، تتغير مع كل سؤال','فيديو أو صورة 1080 × 1600 بملء الشاشة، حتى 10 ثوانٍ'],rq:'اطلب إعلانك',shop:'اسم المتجر أو النشاط',space:'مكان الإعلان',text:'نص الإعلان (اختياري)',link:'رابط متجرك (اختياري)',file:'أرسل الصورة أو الفيديو في المحادثة بعد إرسال الطلب.',mail:'إرسال بالبريد',no:'سيُفتح استقبال الطلبات قريبًا.',pol:'شروط الإعلانات',polt:'نراجع كل إعلان قبل ظهوره. يجب أن يناسب كل الأعمار، ولا نقبل المحتوى الإباحي أو القمار أو الكحول أو التبغ أو المخدرات أو الأسلحة أو الكراهية أو الاحتيال.',msg:'طلب إعلان في «الطريق إلى المليون»',o:'English',t:'أعلن معنا: الطريق إلى المليون'},
+en:{h:'Advertise in The Path to a Million',s:'A general-knowledge game in 12 languages. Players see your ad, and a tap opens your website.',sp:'Spaces and prices',m:'SAR per month',a:['Top of the home screen','Above the questions','After each stage'],d:['Image, 1200 × 220','Image, 1200 × 220, changes with every question','Full-screen video or image, 1080 × 1600, up to 10 seconds'],rq:'Request your ad',shop:'Shop or business name',space:'Ad space',text:'Ad text (optional)',link:'Your website (optional)',file:'Send the image or video in the chat after you send the request.',mail:'Send by email',no:'Requests will open soon.',pol:'Ad rules',polt:'We review every ad before it appears. Ads must suit all ages. We do not accept pornography, gambling, alcohol, tobacco, drugs, weapons, hate or fraud.',msg:'Ad request: The Path to a Million',o:'العربية',t:'Advertise: The Path to a Million'}};
+const K=['home','between','result'],B=[49,79,99],$=i=>document.getElementById(i),f=$('f');let c={},l=/^(ar|ur)$/.test(new URLSearchParams(location.search).get('lang')||'ar')?'ar':'en';
+const phone=()=>{let n=String(c.phone||'').replace(/\D/g,'').replace(/^00/,'');if(/^05\d{8}$/.test(n))n='966'+n.slice(1);return n.length>9?n:''},mail=()=>/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(c.email||'')?c.email:'';
+function draw(){const x=X[l],v=f.space.value;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.title=x.t;$('lg').textContent=x.o;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=x[e.dataset.t]);
+$('sps').innerHTML=K.map((k,i)=>`<div class="sp"><b>${x.a[i]}</b><small>${x.d[i]}</small><span class="p">${(+c[k]||B[i]).toLocaleString('en')}<i>${x.m}</i></span></div>`).join('');
+f.space.innerHTML=x.a.map((a,i)=>`<option value="${i}">${a}</option>`).join('');f.space.value=v||'0';$('wa').hidden=!phone();$('ml').hidden=!mail();$('no').hidden=!!(phone()||mail())}
+$('lg').onclick=()=>{l=l==='ar'?'en':'ar';draw()};
+f.onsubmit=e=>{e.preventDefault();const x=X[l],b=e.submitter?.id||(phone()?'wa':'ml');if(!phone()&&!mail())return;const m=[x.msg,x.shop+': '+f.shop.value.trim(),x.space+': '+x.a[f.space.value],f.text.value.trim(),f.link.value.trim()].filter(Boolean).join('\n');
+location.href=b==='wa'?'https://wa.me/'+phone()+'?text='+encodeURIComponent(m):'mailto:'+mail()+'?subject='+encodeURIComponent(x.msg)+'&body='+encodeURIComponent(m)};
+draw();fetch('ads.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{c=j.settings||{};draw()}).catch(()=>{});
+</script></body></html>
