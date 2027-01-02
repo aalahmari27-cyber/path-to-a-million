@@ -12,7 +12,7 @@ sed -i "s#BUILD#$2#" _site/sw.js
 sed -i "s#adsUrl:'[^']*'#adsUrl:'ads.json'#;s#inviteUrl:'[^']*'#inviteUrl:'$1'#" _site/config.js
 python3 - <<'P'
 p='_site/index.html';h=open(p,encoding='utf8').read()
-t='<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Path to a Million"><meta name="theme-color" content="#12343b">'
+t='<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Climbrain"><meta name="theme-color" content="#12343b">'
 s="<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>"
 assert '<title>' in h
 h=h.replace('<title>',t+'<title>',1)

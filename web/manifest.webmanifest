@@ -1,6 +1,6 @@
 {
- "name": "The Path to a Million",
- "short_name": "Path to a Million",
+ "name": "Climbrain",
+ "short_name": "Climbrain",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
