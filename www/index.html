@@ -254,6 +254,13 @@ async copy(){const x=JSON.stringify({settings:conf,ads:ads.map(({id,vname,...a})
 async conf(){const o={phone:(S.conf.phone||'').trim(),email:(S.conf.email||'').trim()};for(const k in P){o[k]=digits(S.conf[k]).trim();if(o[k]&&!(+o[k]>=0))return say('اكتب الأسعار أرقامًا فقط.','msg2')}if(o.phone&&!wa(o.phone))return say('تأكد من رقم واتساب.','msg2');if(o.email&&!mail(o.email))return say('تأكد من البريد الإلكتروني.','msg2');await dbx.doc('settings/ads').set(o);say('حُفظت البيانات.','msg2')}
 };
 // ---------- اللعب ----------
+// دقات الساعة أثناء العد التنازلي: تك ثم توك كل ثانية، وأعلى قليلًا في آخر 5 ثوانٍ. نجدولها على ساعة الصوت لتبقى منتظمة
+let tickBuf;
+const clack=(wait,n)=>{if(!S.snd||ac?.state!=='running')return;try{if(!tickBuf){const len=ac.sampleRate*.05|0;tickBuf=ac.createBuffer(1,len,ac.sampleRate);const d=tickBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/len*9)}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=tickBuf;f.type='bandpass';f.frequency.value=n%2?1700:2500;f.Q.value=5;g.gain.value=n<=5?1.5:.8;s.connect(f).connect(g).connect(ac.destination);s.start(ac.currentTime+wait)}catch{}};
+const ticking=q=>{const n=Math.floor(q.left),w=q.left-n;if(q.tk==null||n>q.tk){q.tk=Math.ceil(q.left);clack(0,q.tk)}if(n<q.tk&&n>0&&w<.25){q.tk=n;clack(w,n)}};
+// الآيفون لا يشغّل الصوت إلا بعد لمسة، وقد يوقفه بعد الخروج من اللعبة
+document.addEventListener('click',()=>{if(S.snd)try{ac??=new AudioContext();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}},true);
 const beep=ok=>{if(!S.snd)return;try{ac??=new AudioContext();(ok?[523,659,784]:[220,165]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),x=ac.currentTime+i*.11;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.16,x);g.gain.exponentialRampToValueAtTime(.001,x+.2);o.connect(g).connect(ac.destination);o.start(x);o.stop(x+.22)})}catch{}};
 const pick=(cat,lv)=>{const p=META.map((_,i)=>i).filter(i=>(cat==null||META[i][0]===cat)&&META[i][1]===lv&&!S.gone.includes(i)),f=p.filter(i=>!seen.includes(i)),u=S.gone.map(i=>META[i][3]),g=f.filter(i=>!META[i][3]||!u.includes(META[i][3]));return mix(g.length?g:f.length?f:p)[0]};
 const ask=(id,s)=>{S.gone.push(id);seen=seen.filter(x=>x!==id).concat(id).slice(-240);save('mt-seen',seen);S.q={id,o:mix([0,1,2,3]),hide:[],left:s,total:s,pick:null,done:false,ad:nextAd('between')?.id||null};S.v='q'};
@@ -351,6 +358,7 @@ last=Date.now();
 setInterval(()=>{const n=Date.now(),dt=Math.min(n-last,500)/1000;last=n;if(document.hidden)return;
   if(S.v==='inter'){S.left-=dt;if(S.left<=0){S.v=S.then;return draw()}const s=Math.ceil(S.left);document.getElementById('cd').textContent=S.then==='over'?t('left',s):s;document.getElementById('cb').style.width=S.left*10+'%';return}
   if(S.v!=='q'||S.q.done)return;S.q.left-=dt;if(S.q.left<=0){S.q.left=0;return answer(null)}
+  ticking(S.q);
   document.getElementById('bar').style.width=S.q.left/S.q.total*100+'%';document.getElementById('sec').textContent=Math.ceil(S.q.left)},200);
 const fresh=()=>{preload();if(S.v==='boss')list();else if(S.v==='home'||S.v==='ads')redraw()};
 (async()=>{
