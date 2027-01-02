@@ -4,6 +4,9 @@ set -euo pipefail
 rm -rf _site && mkdir _site
 cp www/index.html www/questions.js www/music.js www/config.js www/hero.jpg web/manifest.webmanifest web/sw.js web/advertise.html web/ads-i18n.js web/privacy.html web/icon-*.png ads.json _site/
 cp -r www/fonts _site/fonts
+# حزم الأسئلة الجديدة، بعد فحصها
+node web/packs/check.mjs
+mkdir _site/packs && cp web/packs/*.json _site/packs/
 [ -d ads ] && cp -r ads _site/ads
 sed -i "s#BUILD#$2#" _site/sw.js
 sed -i "s#adsUrl:'[^']*'#adsUrl:'ads.json'#;s#inviteUrl:'[^']*'#inviteUrl:'$1'#" _site/config.js

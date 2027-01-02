@@ -54,3 +54,8 @@ https://aalahmari27-cyber.github.io/path-to-a-million/ تُنشر تلقائيً
 
 ## الإعلانات الذاتية
 المعلن يرسل إعلانه من `web/advertise.html`. تفحصه وظيفة `server/ads/index.ts` بـClaude، ثم يدفع لدى ميسّر، ثم يُنشر شهرًا واحدًا من وقت تأكيد الدفع. تعمل بعد إضافة السرّين `ANTHROPIC_API_KEY` و`MOYASAR_SECRET_KEY` في لوحة Supabase، ثم فتح الاستقبال: `update game.ad_conf set open=true`. النصوص باللغات الـ12 في `web/ads-i18n.js`. المساحات تُحسب لكل دولة، وأوروبا سوق واحدة. لرفع السعر: `update game.ad_spaces set price=99 where space='home'` ويظهر في الموقع فورًا، ولا يغيّر الطلبات السابقة. لإيقاف إعلان: `update game.ad_orders set st='stopped' where id='...'`.
+
+## الأسئلة
+- `www/questions.js`: البنك المحفوظ للعب دون إنترنت، 600 سؤال باللغات الـ12 (200 لكل مستوى).
+- `web/packs/`: حزم أسئلة جديدة يكتبها Claude يوميًا وفق `web/packs/GUIDE.md`، وتُفحص بـ`check.mjs` ثم تُحمّل في اللعبة تلقائيًا. يحتفظ الجهاز بآخر 60 حزمة للعب دون إنترنت.
+- مستويات اللعب: المطّلع ثم المثقف ثم النابغة، 10 مراحل لكل مستوى و20 سؤالًا لكل مرحلة. لوائح المستويات في `server/010_tiers.sql`.
