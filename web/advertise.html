@@ -29,7 +29,7 @@ input,select,textarea{width:100%;min-height:50px;padding:10px 12px;font:16px var
 .n{background:#fff4d6;color:#6d2a0c;border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px}
 ol{margin:0;padding-inline-start:22px;display:grid;gap:8px;font-size:16px}.agree{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:14px;cursor:pointer}.agree input{flex:none;width:24px;height:24px;min-height:0;margin:2px 0 0;accent-color:var(--red)}a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}.btn small{display:block;font-size:14px;font-weight:600}.payoff{background:#e3e9e6;color:#5d7075;border:1.5px dashed #a9b7b3;cursor:not-allowed}.payon{background:#15803d;animation:on .6s ease-out}@keyframes on{from{background:#e3e9e6;color:#5d7075}}@media (prefers-reduced-motion:reduce){.payon{animation:none}}.pay{display:grid;gap:10px;margin-top:12px}.dis{background:#dbe2df;color:#4c6268}.step{color:var(--red);font-weight:800;font-size:15px}
 :focus-visible{outline:3px solid #f0ad1c;outline-offset:2px}
-</style></head><body>
+.sp{grid-template-columns:minmax(0,1fr) fit-content(50%)}.sp .p{min-width:0;white-space:normal;overflow-wrap:anywhere}.sp .p bdi{white-space:normal}</style></head><body>
 <header><select id="lg" aria-label="Language"></select></header>
 <main><div><h1 data-t="h"></h1><p data-t="s" style="margin-top:8px"></p></div>
 <section><h2 data-t="sp"></h2><label><span data-t="cty"></span><select id="co"></select></label><p data-t="cn" style="font-size:15px;margin:8px 0 12px"></p><div id="sps"></div><p id="fx" style="font-size:14px;margin-top:10px" hidden></p></section>
@@ -62,7 +62,7 @@ const call=async(p,b,ms)=>{const r=await fetch(A.url+p,{method:'POST',headers:{'
 const say=(k,x)=>{note=k?{k,x}:null;const m=$('msg');m.hidden=!k;if(k)m.textContent=k==='rej'?X[l].rej+' '+(x?.[l]||x?.en||''):k==='wait'?X[l].wait:X[l]['e_'+k]||X[l].e_later};
 const spc=k=>info?.spaces?.[k]||{price:{home:49,between:79,result:99}[k]};
 // السعر الفعلي بالريال، وبجانبه سعر تقريبي بعملة المعلن. الدولار مثبت عند 3.75 ريال، فنستخدمه إن تعذّرت أسعار الصرف
-const sar=n=>(+n).toLocaleString('en')+(l==='ar'||l==='ur'?' ريال':' SAR'),local=n=>{let u=CUR[co]||'SAR';if(u==='SAR')return'';let k=+rates?.[u];if(!(k>0)){u='USD';k=1/3.75}const v=n*k;try{return'≈ '+new Intl.NumberFormat(l+'-u-nu-latn',{style:'currency',currency:u,...(v>=100?{maximumFractionDigits:0,minimumFractionDigits:0}:{})}).format(v)}catch{return'≈ '+v.toFixed(2)+' '+u}};
+const sar=n=>(+n).toLocaleString('en')+(l==='ar'||l==='ur'?' ريال':' SAR'),local=n=>{let u=CUR[co]||'SAR';if(u==='SAR')return'';let k=+rates?.[u];if(!(k>0)){u='USD';k=1/3.75}const v=n*k;try{return'≈ '+new Intl.NumberFormat(l+'-u-nu-latn',{style:'currency',currency:u,...(l==='ar'?{currencyDisplay:'name'}:{}),...(v>=100?{maximumFractionDigits:0,minimumFractionDigits:0}:{})}).format(v)}catch{return'≈ '+v.toFixed(2)+' '+u}};
 const amount=n=>`<bdi>${sar(n)}</bdi>`+(local(n)?` <bdi>(${local(n)})</bdi>`:'');
 const esc=v=>String(v).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 let cl='',cs=[];const lands=()=>{if(cl!==l){cl=l;let g=v=>v;try{const a=new Intl.DisplayNames([l],{type:'region'}),b=new Intl.DisplayNames([l],{type:'region',style:'short'});g=v=>(['PS','HK','MO'].includes(v)?b:a).of(v)||v}catch{}cs=Object.keys(CUR).map(k=>[k,g(k)]);try{cs.sort((a,b)=>a[1].localeCompare(b[1],l))}catch{}}return cs};
