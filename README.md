@@ -44,7 +44,7 @@
 
 **رابط الدعوة:** ضع رابط التطبيق في المتجر في `inviteUrl` داخل `www/config.js`، فيُضاف إلى رسالة دعوة الأصدقاء. ما دام فارغًا تُرسل الدعوة نصًا بلا رابط.
 
-**الترتيب العالمي ومحادثة الفريق:** يعملان على مشروع Supabase باسم `path-to-a-million`، وعنوانه ومفتاحه العام في `www/config.js`. نسخة من بنية الخادم في `server/schema.sql` ثم `server/002_world_teams.sql` ثم `server/003_ads.sql` ثم `server/004_country.sql`. لا تضع مفتاح `service_role` أو `secret` في التطبيق أبدًا.
+**الترتيب العالمي ومحادثة الفريق:** يعملان على مشروع Supabase باسم `path-to-a-million`، وعنوانه ومفتاحه العام في `www/config.js`. نسخة من بنية الخادم في `server/schema.sql` ثم `server/002_world_teams.sql` ثم `server/003_ads.sql` ثم `server/004_country.sql` ثم `server/005_ad_dates.sql`. لا تضع مفتاح `service_role` أو `secret` في التطبيق أبدًا.
 
 **سياسة الخصوصية:** https://aalahmari27-cyber.github.io/path-to-a-million/privacy.html (الملف `web/privacy.html`). ضع بريدك في `email` داخل `ads.json` ليظهر فيها وفي صفحة المعلنين.
 
@@ -53,4 +53,4 @@
 https://aalahmari27-cyber.github.io/path-to-a-million/ تُنشر تلقائيًا بعد كل تعديل. ملفاتها الإضافية في `web/`.
 
 ## الإعلانات الذاتية
-المعلن يرسل إعلانه من `web/advertise.html`. تفحصه وظيفة `server/ads/index.ts` بـClaude، ثم يدفع لدى ميسّر، ثم يُنشر 30 يومًا. تعمل بعد إضافة السرّين `ANTHROPIC_API_KEY` و`MOYASAR_SECRET_KEY` في لوحة Supabase، ثم فتح الاستقبال: `update game.ad_conf set open=true`. لإيقاف إعلان: `update game.ad_orders set st='stopped' where id='...'`.
+المعلن يرسل إعلانه من `web/advertise.html`. تفحصه وظيفة `server/ads/index.ts` بـClaude، ثم يدفع لدى ميسّر، ثم يُنشر شهرًا واحدًا من تاريخ البداية الذي يختاره. تعمل بعد إضافة السرّين `ANTHROPIC_API_KEY` و`MOYASAR_SECRET_KEY` في لوحة Supabase، ثم فتح الاستقبال: `update game.ad_conf set open=true`. لرفع السعر: `update game.ad_spaces set price=99 where space='home'` ويظهر في الموقع فورًا، ولا يغيّر الطلبات السابقة. لإيقاف إعلان: `update game.ad_orders set st='stopped' where id='...'`.

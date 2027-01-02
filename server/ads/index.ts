@@ -86,7 +86,7 @@ export async function handle(q: Request): Promise<Response> {
     const b = JSON.parse(raw);
     if (b.a === "new") {
       if (!E("ANTHROPIC_API_KEY") || !payOn()) return out({ err: "closed" });
-      const o = { space: String(b.space), shop: line(b.shop, 40), text: line(b.text, 120), link: url(b.link), email: line(b.email, 120) };
+      const o = { space: String(b.space), shop: line(b.shop, 40), text: line(b.text, 120), link: url(b.link), email: line(b.email, 120), from: /^\d{4}-\d{2}-\d{2}$/.test(b.from || "") ? b.from : "" };
       if (b.agree !== true) return out({ err: "agree" });
       if (!o.shop || !o.link || !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(o.email)) return out({ err: "bad" });
       const img = String(b.img || ""); if (img.length > 600000 || !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(img)) return out({ err: "img" });
@@ -115,7 +115,7 @@ export async function handle(q: Request): Promise<Response> {
       const o = await rpc("a_hold", { i, t }); if (o.err) return out(o);
       // فاتورة سابقة: إن دُفعت ننشر، وإن كانت مفتوحة نعيد استخدامها حتى لا يدفع مرتين
       if (o.inv) { const r = await my("/" + o.inv); if (!r.ok) return out({ err: "later" }); const v = await r.json(); if (v.status === "paid") { await settle(o.inv); return out(await rpc("a_get", { i, t })); } if (["initiated", "failed"].includes(v.status)) { await rpc("a_inv", { i, n: o.inv, u: o.url }); return out({ ...o, go: o.url }); } }
-      const back = PAGE + "?paid=1", r = await my("", { method: "POST", body: JSON.stringify({ amount: o.price * 100, currency: "SAR", description: "إعلان 30 يومًا في الطريق إلى المليون: " + o.shop, callback_url: `${SB}/functions/v1/ads?hook=1`, success_url: back, back_url: PAGE, metadata: { order: i } }) });
+      const back = PAGE + "?paid=1", r = await my("", { method: "POST", body: JSON.stringify({ amount: o.price * 100, currency: "SAR", description: "إعلان لمدة شهر في الطريق إلى المليون: " + o.shop, callback_url: `${SB}/functions/v1/ads?hook=1`, success_url: back, back_url: PAGE, metadata: { order: i } }) });
       if (!r.ok) { console.error("moyasar", r.status, (await r.text()).slice(0, 300)); return out({ err: "later" }); }
       const v = await r.json(); if (!UUID.test(v.id || "") || !/^https?:\/\//.test(v.url || "")) return out({ err: "later" });
       const u = v.url.replace(/^http:/, "https:"); await rpc("a_inv", { i, n: v.id, u }); return out({ ...o, go: u });
