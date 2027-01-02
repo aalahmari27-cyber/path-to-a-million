@@ -259,7 +259,7 @@ async conf(){const o={phone:(S.conf.phone||'').trim(),email:(S.conf.email||'').t
 let tickBuf;
 const clack=wait=>{if(!S.snd||ac?.state!=='running')return;try{if(!tickBuf){const r=ac.sampleRate,len=r*.06|0;tickBuf=ac.createBuffer(1,len,r);const d=tickBuf.getChannelData(0);for(let i=0;i<len;i++){const x=i/r,w=2*Math.PI*x;d[i]=.5*Math.min(1,x/.0004)*(Math.sin(w*1900)*Math.exp(-x/.007)+.45*Math.sin(w*3150)*Math.exp(-x/.004)+.25*Math.sin(w*950)*Math.exp(-x/.01))}}
   const s=ac.createBufferSource();s.buffer=tickBuf;s.connect(ac.destination);s.start(ac.currentTime+wait)}catch{}};
-const ticking=q=>{const n=Math.floor(q.left),w=q.left-n;if(q.tk==null){q.tk=q.left=Math.ceil(q.left);clack(0);return}if(n>=q.tk)q.tk=n+1;if(n<q.tk&&n>0&&w<.25){q.tk=n;clack(w)}};
+const ticking=q=>{const n=Math.floor(q.left),w=q.left-n;if(q.tk==null){q.tk=q.left=Math.ceil(q.left);clack(0);return}if(n>q.tk)q.tk=n+1;if(n<q.tk&&n>0&&w<.25){q.tk=n;clack(w)}};
 // الآيفون لا يشغّل الصوت إلا بعد لمسة، وقد يوقفه بعد الخروج من اللعبة
 const wake=()=>{if(S.snd)try{ac??=new AudioContext();if(ac.state!=='running')ac.resume().catch(()=>{});loadMusic()}catch{}};
 document.addEventListener('click',wake,true);
