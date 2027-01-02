@@ -137,7 +137,8 @@ const EU='AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR H
 let geo=load('mt-geo',null)||{me:'',team:[]};
 const fit=a=>!a.co||(S.tr&&geo.team.length?geo.team:[geo.me]).some(c=>c&&mk(c)===mk(a.co));
 const getGeo=async()=>{if(!API)return;try{const x=await rpc('g_geo',{alt:prof.co||(navigator.language||'').split('-').slice(1).find(v=>/^[A-Z]{2}$/.test(v))||null});geo={me:String(x?.me||''),team:Array.isArray(x?.team)?x.team.map(String):[]};save('mt-geo',geo)}catch{}};
-const slot=k=>{const l=ads.filter(a=>a.place===k&&live(a)&&fit(a));return l.length?l:(window.SAMPLE_ADS||[]).filter(a=>a.place===k)};
+// الأولوية: إعلانات دولة اللاعب والإعلانات العالمية، فإن لم يوجد أي منها فإعلانات أي دولة، حتى لا تبقى المساحة فارغة
+const slot=k=>{const all=ads.filter(a=>a.place===k&&live(a)),own=all.filter(fit),l=own.length?own:all;return l.length?l:(window.SAMPLE_ADS||[]).filter(a=>a.place===k)};
 const pickAd=k=>{const l=slot(k);return l.length?l[Math.floor(Date.now()/20000)%l.length]:null};
 // لكل لاعب ترتيب إعلانات خاص به، فيختلف ما يراه عن غيره، ويتغير مع كل سؤال وبعد كل مرحلة
 const rot=load('mt-rot',{});let adSeed=load('mt-seed','');if(!adSeed){adSeed=Math.random().toString(36).slice(2)+Date.now().toString(36);save('mt-seed',adSeed)}
