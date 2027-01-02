@@ -254,11 +254,11 @@ async copy(){const x=JSON.stringify({settings:conf,ads:ads.map(({id,vname,...a})
 async conf(){const o={phone:(S.conf.phone||'').trim(),email:(S.conf.email||'').trim()};for(const k in P){o[k]=digits(S.conf[k]).trim();if(o[k]&&!(+o[k]>=0))return say('اكتب الأسعار أرقامًا فقط.','msg2')}if(o.phone&&!wa(o.phone))return say('تأكد من رقم واتساب.','msg2');if(o.email&&!mail(o.email))return say('تأكد من البريد الإلكتروني.','msg2');await dbx.doc('settings/ads').set(o);say('حُفظت البيانات.','msg2')}
 };
 // ---------- اللعب ----------
-// دقات الساعة أثناء العد التنازلي: تك ثم توك كل ثانية، وأعلى قليلًا في آخر 5 ثوانٍ. نجدولها على ساعة الصوت لتبقى منتظمة
+// دقات الساعة أثناء العد التنازلي: «تك» واحدة ثابتة كل ثانية، بالنغمة والمستوى نفسيهما. نجدولها على ساعة الصوت لتبقى منتظمة
 let tickBuf;
-const clack=(wait,n)=>{if(!S.snd||ac?.state!=='running')return;try{if(!tickBuf){const len=ac.sampleRate*.05|0;tickBuf=ac.createBuffer(1,len,ac.sampleRate);const d=tickBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/len*9)}
-  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=tickBuf;f.type='bandpass';f.frequency.value=n%2?1700:2500;f.Q.value=5;g.gain.value=n<=5?1.5:.8;s.connect(f).connect(g).connect(ac.destination);s.start(ac.currentTime+wait)}catch{}};
-const ticking=q=>{const n=Math.floor(q.left),w=q.left-n;if(q.tk==null||n>q.tk){q.tk=Math.ceil(q.left);clack(0,q.tk)}if(n<q.tk&&n>0&&w<.25){q.tk=n;clack(w,n)}};
+const clack=wait=>{if(!S.snd||ac?.state!=='running')return;try{if(!tickBuf){const r=ac.sampleRate,len=r*.06|0;tickBuf=ac.createBuffer(1,len,r);const d=tickBuf.getChannelData(0);for(let i=0;i<len;i++){const x=i/r,w=2*Math.PI*x;d[i]=.5*Math.min(1,x/.0004)*(Math.sin(w*1900)*Math.exp(-x/.007)+.45*Math.sin(w*3150)*Math.exp(-x/.004)+.25*Math.sin(w*950)*Math.exp(-x/.01))}}
+  const s=ac.createBufferSource();s.buffer=tickBuf;s.connect(ac.destination);s.start(ac.currentTime+wait)}catch{}};
+const ticking=q=>{const n=Math.floor(q.left),w=q.left-n;if(q.tk==null||n>q.tk){q.tk=Math.ceil(q.left);clack(0)}if(n<q.tk&&n>0&&w<.25){q.tk=n;clack(w)}};
 // الآيفون لا يشغّل الصوت إلا بعد لمسة، وقد يوقفه بعد الخروج من اللعبة
 document.addEventListener('click',()=>{if(S.snd)try{ac??=new AudioContext();if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}},true);
 const beep=ok=>{if(!S.snd)return;try{ac??=new AudioContext();(ok?[523,659,784]:[220,165]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),x=ac.currentTime+i*.11;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.16,x);g.gain.exponentialRampToValueAtTime(.001,x+.2);o.connect(g).connect(ac.destination);o.start(x);o.stop(x+.22)})}catch{}};
