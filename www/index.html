@@ -132,11 +132,17 @@ const mail=v=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(v||'')?v:'';
 const pic=a=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(a.img||'')||API&&String(a.img).startsWith(API.url+'/storage/v1/object/public/ads/')&&/^[\w:/.-]+$/.test(a.img)?a.img:'';
 const href=a=>/^https:\/\//.test(a.link||'')?`href="${e(a.link)}" target="_blank" rel="noopener sponsored"`:'';
 const reach=()=>wa(conf.phone)||mail(conf.email);
-const slot=k=>{const l=ads.filter(a=>a.place===k&&live(a));return l.length?l:(window.SAMPLE_ADS||[]).filter(a=>a.place===k)};
+// إعلانات حسب الدولة: المنفرد يرى إعلانات الدولة التي يلعب منها، وأوروبا سوق واحدة، والفريق يرى إعلانات دول أعضائه. إعلان بلا دولة يظهر للجميع
+const EU='AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SJ SK SM UA VA XK'.split(' '),mk=c=>EU.includes(c)?'EU':c||'';
+let geo=load('mt-geo',null)||{me:'',team:[]};
+const fit=a=>!a.co||(S.tr&&geo.team.length?geo.team:[geo.me]).some(c=>c&&mk(c)===mk(a.co));
+const getGeo=async()=>{if(!API)return;try{const x=await rpc('g_geo',{alt:prof.co||(navigator.language||'').split('-').slice(1).find(v=>/^[A-Z]{2}$/.test(v))||null});geo={me:String(x?.me||''),team:Array.isArray(x?.team)?x.team.map(String):[]};save('mt-geo',geo)}catch{}};
+const slot=k=>{const l=ads.filter(a=>a.place===k&&live(a)&&fit(a));return l.length?l:(window.SAMPLE_ADS||[]).filter(a=>a.place===k)};
 const pickAd=k=>{const l=slot(k);return l.length?l[Math.floor(Date.now()/20000)%l.length]:null};
 // لكل لاعب ترتيب إعلانات خاص به، فيختلف ما يراه عن غيره، ويتغير مع كل سؤال وبعد كل مرحلة
 const rot=load('mt-rot',{});let adSeed=load('mt-seed','');if(!adSeed){adSeed=Math.random().toString(36).slice(2)+Date.now().toString(36);save('mt-seed',adSeed)}
-const byId=k=>slot(k).sort((a,b)=>a.id<b.id?-1:1);
+// في الفريق نوزّع الدول بالتناوب حتى لا تتتابع إعلانات دولة واحدة
+const byId=k=>{const l=slot(k).sort((a,b)=>a.id<b.id?-1:1);if(!S.tr)return l;const n={};return l.map(a=>{const m=mk(a.co);return[n[m]=(n[m]??-1)+1,m,a]}).sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:a[1]>b[1]?1:0)).map(x=>x[2])};
 const nextAd=k=>{const b=byId(k),n=b.length;if(!n)return null;
   // في جولة الفريق: السؤال نفسه عند الجميع، ولكل عضو إعلان مختلف ما دام عدد الإعلانات يكفي الأعضاء
   if(S.tr)return b[((rng(S.tr.code+S.tr.r+k)()*n|0)+(k==='between'?S.i:0)+S.tr.m)%n];
@@ -316,7 +322,7 @@ forget(){if(!gone){gone=true;return}gone=false;rpc('g_forget').then(()=>{try{for
 opt(x){if(x==='snd')return A.snd();opt[x]=!opt[x];save('mt-opt',opt);music()},
 tab(x){S.v=x;S.bd=null;gone=psaved=false;lbErr='';note='';bye=false;if(x==='chat'){readAt=Date.now();save('mt-read',readAt);pull()}else if(x==='teams')pull();else if(x==='lb'&&Date.now()-topAt>8000)sync()},
 mk(){const b=crypto.getRandomValues(new Uint8Array(6));enter([...b].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join(''),true)},
-tround(){if(sending||!team)return;sending=true;note='';const c=team;rpc('g_round_start').then(async k=>{await pull();if(!k||team!==c)throw 0;Object.assign(S,{mode:'solo',i:0,c:0,help:[],gone:[],steal:null,order:deal(N),tr:{code:c,r:k,ids:roundSet(c,k),m:Math.max(0,[...(room||[])].sort((a,b)=>a.j-b.j||(a.u<b.u?-1:1)).findIndex(x=>x.u===uid))}});nextQ()},()=>{note='err'}).catch(()=>{note='err'}).finally(()=>{sending=false;if(note)S.v='teams';draw()})},
+tround(){if(sending||!team)return;sending=true;note='';const c=team;rpc('g_round_start').then(async k=>{await Promise.all([pull(),getGeo()]);if(!k||team!==c)throw 0;Object.assign(S,{mode:'solo',i:0,c:0,help:[],gone:[],steal:null,order:deal(N),tr:{code:c,r:k,ids:roundSet(c,k),m:Math.max(0,[...(room||[])].sort((a,b)=>a.j-b.j||(a.u<b.u?-1:1)).findIndex(x=>x.u===uid))}});nextQ()},()=>{note='err'}).catch(()=>{note='err'}).finally(()=>{sending=false;if(note)S.v='teams';draw()})},
 rnd(){enter(null,true,true)},quick(x){send({value:x})},
 leave(){if(!bye){bye=true;return}bye=false;offRoom?.();offRoom=null;room=null;rounds=[];lastTeam=team;team=null;save('mt-team',null);if(API)return void rpc('g_team_leave').catch(()=>{});const u=uid;line(()=>dbx.doc('chat/'+u).delete())},
 flag(k){hid=[...hid,k].slice(-300);save('mt-hid',hid);rpc('g_report',{kind:'name',ref:k}).catch(()=>{})},
@@ -394,7 +400,7 @@ const fresh=()=>{preload();if(S.v==='home'||S.v==='boss')redraw()};
   if(APP){const put=j=>{ads=[...(j.ads||[]).map((a,i)=>({...a,id:'a'+i})),...(j.paid||[]).map(a=>({...a,id:'p'+a.id}))];conf=j.settings||{};fresh()},old=load('mt-ads',null);if(old)put(old);
     const j=load('mt-ads',null)||{};try{const n=await(await fetch(APP.adsUrl,{cache:'no-store'})).json();j.ads=n.ads;j.settings=n.settings}catch{}
     // الإعلانات المدفوعة التي نشرها الخادم بعد الفحص وتأكيد الدفع
-    if(API)try{const x=await rpc('g_ads');if(Array.isArray(x))j.paid=x}catch{}save('mt-ads',j);put(j);return}
+    await getGeo();if(API)try{const x=await rpc('g_ads');if(Array.isArray(x))j.paid=x}catch{}save('mt-ads',j);put(j);return}
   try{dbx=await window.claude?.use?.('db');if(!dbx)return;const u=await window.claude.use('user');boss=!!(await u?.isOwner?.()||await u?.canEdit?.());
   dbx.collection('ads').onSnapshot(q=>{ads=q.docs.map(d=>({...d.data(),id:d.id}));fresh()},()=>{});
   dbx.doc('settings/ads').onSnapshot(d=>{conf=d.exists?d.data():{};if(S.v==='boss'){if(!document.activeElement?.dataset?.g){S.conf={...BASE,...Object.fromEntries(Object.entries(conf).filter(x=>x[1]))};for(const i of app.querySelectorAll('[data-g]'))i.value=S.conf[i.dataset.g]??''}}else{S.conf=null;fresh()}},()=>{});
