@@ -50,6 +50,7 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:none;p
 .tag{position:absolute;top:4px;inset-inline-end:4px;background:var(--ink);color:#fff;font-size:13px;line-height:1;padding:4px 7px;border-radius:6px;z-index:1}
 .play{background:var(--deep);color:#fff;flex:1;display:flex;flex-direction:column;overflow-y:auto}
 .bar0{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;gap:8px;font-weight:600}.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hp{background:#fff7e3;border:2px solid #f0d48a;border-radius:16px;padding:14px 16px}.hp h2{font-size:19px}.hp p{margin-top:6px;font-size:15px;line-height:1.6}.hp ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}.hp li{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:10px;padding:8px 12px;font-weight:600}.hp li b{color:#17603a;font-size:14px}.hp .no span{text-decoration:line-through;color:#4c6268}.hp .no b{color:var(--red)}
 .mv{background:#e3f0ea;color:#17603a;border-radius:14px;padding:12px}
 .whr{text-align:center;font-weight:700;font-size:17px;line-height:1.4;color:#fff3d6;background:linear-gradient(90deg,#1d4a54,#2f7078,#1d4a54);padding:6px 12px}
 .nd{display:inline-block;margin:0 10px;color:#ffe9b0;font-weight:600}
@@ -104,10 +105,10 @@ const PTS=[0,1,2,3,5,7,10,15,20,30,40,55,75,100,130,175,230,300,450,700,1000],ga
 // النقاط تتضاعف: 2000 ثم 4000 ثم 8000 ... والإجابة العاشرة تكمل المليون
 const worth=c=>c<=0?0:c>=10?1e6:2000*2**(c-1);
 // كل لاعب على الجهاز له اسم ومستوى ومجموع نقاط
-const newP=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),n:'',level:1,best:0,p:0,t:[0,0,0],at:0});
+const newP=()=>({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),n:'',level:1,best:0,p:0,t:[0,0,0],h:[[],[],[]],at:0});
 let players=load('mt-players',null),me=load('mt-me',null);
 if(!Array.isArray(players)||!players.length){const o=load('mt-prof',null);players=[{...newP(),...(o?{level:o.level||1,best:o.best||0,p:o.best||0,at:o.best?Date.now():0}:{})}]}
-const fixP=()=>{for(const x of players){if(!Array.isArray(x.t))x.t=[0,0,0];x.level=Math.min(STAGES+1,Math.max(1,x.level||1))}};fixP();
+const fixP=()=>{for(const x of players){if(!Array.isArray(x.t))x.t=[0,0,0];if(!Array.isArray(x.h)||x.h.length!==3)x.h=[[],[],[]];x.level=Math.min(STAGES+1,Math.max(1,x.level||1))}};fixP();
 let prof=players.find(x=>x.id===me)||players[0];
 const keep=()=>{save('mt-players',players);save('mt-me',prof.id)};
 let team=load('mt-team',null),wide=load('mt-wide',false),rounds=[],due=load('mt-due',[]),lastTeam=null,room=null,offRoom=null,hid=load('mt-hid',[]),readAt=load('mt-read',0),note='',bye=false,reports=[],sending=false;
@@ -260,6 +261,9 @@ return banner('between')+`<div class="play"><div class="bar0"><button class="ic"
 <div class="qs"><div class="worth">${solo?'':`<span>${t(S.steal==null?'turn':'steal')}: ${e(who.n)}</span>`}<b>${fmt(gain(q.done?c:c+1))}</b><span id="sec">${Math.ceil(q.left)}</span></div><h2>${e(d.q)}</h2><div class="opts">${q.o.map((o,i)=>{const h=q.hide.includes(o),k=q.done?(o===0?'r':o===q.pick?'w':'off'):h?'off':'';return`<button class="${k}" data-a="ans" data-x="${o}" ${q.done||h?'disabled':''}><b>${i+1}</b><span dir="auto">${e(d.o[o])}</span>${q.vote&&q.vote[o]!=null?`<i class="vt" style="--v:${q.vote[o]}%"><u></u>${q.vote[o]}%</i>`:''}</button>`}).join('')}</div>
 ${q.done?`<div class="fb" role="status"><span>${t(ok?'ok':q.pick==null?'late':'no')}</span><button class="btn main" id="nx" data-a="next">${t('next')}</button></div>`:`${q.vote?`<p class="vn" role="status">${t('voten')}</p>`:''}<div class="help">${['half','vote',...(solo?['time',...(S.tr?[]:['swap'])]:[])].map(k=>`<button data-a="${k}" ${aid().includes(k)||4-q.hide.length<3&&(k==='half'||k==='vote')||k==='vote'&&q.vote?'disabled':''}>${t(k)}</button>`).join('')}</div>`}</div></div>`},
 inter:()=>{const a=adBy(S.iad),v=vsrc(a);return`<div class="full"><span class="tag" style="top:14px">${t('ad')}</span>${v?`<button class="ic vs" data-a="snd" aria-label="sound">${ic(S.snd?'on':'off')}</button>`:''}${a?`<a class="body" ${href(a)}>${v?`<video id="av" src="${e(blobs[v]||v)}" playsinline loop preload="auto" aria-label="${e(a.shop+': '+a.text)}"></video>`:pic(a)?`<img src="${pic(a)}" alt="${e(a.shop+': '+a.text)}">`:`<div class="pad"><h1>${e(a.shop)}</h1><p style="font-size:20px;margin-top:12px">${e(a.text)}</p></div>`}${go(a)}</a>`:`<div class="body"><div class="houseA"><div><h1>${t('free')}</h1><p style="margin-top:8px">${t('freet')}</p></div></div></div>`}<div class="cnt"><span id="cd">${S.then==='over'?t('left',Math.ceil(S.left)):Math.ceil(S.left)}</span><i id="cb" style="width:${S.left*10}%"></i></div></div>`},
+pre:()=>{const l=stg(prof.level),k=tierOf(l),u=prof.h[k];return`<div class="page"><div class="hero up" style="height:24%;min-height:150px"></div><div class="sheet" style="min-height:76%"><h1 style="text-align:center">${where(l)}</h1><p style="text-align:center">${t('goal',NEED[k])}</p>
+<section class="hp" role="note"><h2>${t('hlp')}</h2><p>⚠️ ${t('hnote',tl('tiers')[k])}</p><ul>${['half','vote','time','swap'].map(x=>{const d=u.includes(x);return`<li class="${d?'no':''}"><span>${t(x)}</span><b>${d?t('hused'):'✓ '+t('hok')}</b></li>`}).join('')}</ul></section>
+<button class="btn main md" data-a="go1">${t('hgo')}</button></div></div>`+tabs()},
 over:()=>{if(S.mode==='solo'){const ok=S.pass,done=S.up,T=tl('tiers'),k=tierOf(S.st||1),cm=S.lang==='ar'||S.lang==='ur'?'،':',';
   const rank=prof.p>0?(prof.n?(done?'':`<button class="btn alt" data-a="tab" data-x="lb"><span id="rk">${t('rank',fmt(board().find(x=>x.me)?.r||1))}</span></button>`):nameBox()):'';
   return`<div class="page"><div class="hero up" style="height:${done?'26%;min-height:170px':'40%;min-height:240px'}"></div><div class="sheet" style="min-height:60%;text-align:center"><p>${S.tr?t('final'):`<b>${where(S.st)}</b>`}</p><div class="score">${fmt(gain(S.c))}</div>${S.c>=len()?`<h2>${t('perfect')}</h2>`:''}${S.tr?'':done?`<h2>🏆 ${t('tdone',T[k])}</h2><h3>${k<2?moved(prof.level):t('fin')}</h3>`:`<p><bdi dir="ltr">✓ ${S.c} / ${LEN}</bdi></p><h3 ${ok?'class="mv"':''}>${ok?(prof.level>STAGES?t('fin'):moved(prof.level)):t('stay',NEED[k])}</h3>`}
@@ -346,8 +350,8 @@ const answer=o=>{const q=S.q;if(q.done)return;const ok=o===0;q.pick=o;beep(ok);
   else q.done=true;
   draw()};
 // لكل لاعب أو فريق وسائله، وتُستخدم كل وسيلة مرة واحدة
-const aid=()=>S.mode==='solo'?S.help:(S.T[S.steal??S.turn].help??=[]);
-const keep2=k=>{aid().push(k);const l=mix([1,2,3].filter(o=>!S.q.hide.includes(o)));S.q.hide.push(...l.slice(1));S.q.vote=null};
+const aid=()=>long()?prof.h[tierOf(S.st)]:S.mode==='solo'?S.help:(S.T[S.steal??S.turn].help??=[]);
+const keep2=k=>{aid().push(k);keep();const l=mix([1,2,3].filter(o=>!S.q.hide.includes(o)));S.q.hide.push(...l.slice(1));S.q.vote=null};
 // حذف بيانات اللاعب من الخادم ثم من الجهاز
 let gone=false;
 const A={
@@ -361,18 +365,19 @@ rnd(){enter(null,true,true)},quick(x){send({value:x})},
 leave(){if(!bye){bye=true;return}bye=false;offRoom?.();offRoom=null;room=null;rounds=[];lastTeam=team;team=null;save('mt-team',null);if(API)return void rpc('g_team_leave').catch(()=>{});const u=uid;line(()=>dbx.doc('chat/'+u).delete())},
 flag(k){hid=[...hid,k].slice(-300);save('mt-hid',hid);rpc('g_report',{kind:'name',ref:k}).catch(()=>{})},
 report(i){const m=talk().find(x=>x.i===i);if(!m)return;hid=[...hid,i].slice(-300);save('mt-hid',hid);note='repd';if(API)return void rpc('g_report',{kind:'msg',ref:i}).catch(()=>{});const u=uid,c=team;line(async()=>{const r=dbx.doc('reports/'+u),d=await r.get();await r.set({list:[...(d.exists?d.data().list||[]:[]),{i,u:m.u,n:m.n,x:m.x,c,t:Date.now()}].slice(-50)})})},who(x){prof=players.find(p=>p.id===x)||prof;lbErr='';keep()},newp(){players=players.filter(p=>p.n);prof=newP();players.push(prof);keep()},lang(x){S.lang=x;save('mt-lang',x);S.v='home'},snd(){S.snd=!S.snd;save('mt-snd',S.snd);wake();music()},n(x){S.n=+x},rounds(x){S.rounds=+x},
-solo(){Object.assign(S,{tr:null,mode:'solo',st:stg(prof.level),up:false,pass:false,i:0,c:0,help:[],gone:[],steal:null,order:deal(LEN)});nextQ()},
+solo(){S.v='pre'},
+go1(){Object.assign(S,{tr:null,mode:'solo',st:stg(prof.level),up:false,pass:false,i:0,c:0,help:[],gone:[],steal:null,order:deal(LEN)});nextQ()},
 team(){Object.assign(S,{tr:null,mode:'teams',T:S.names.slice(0,S.n).map((n,i)=>({n:n.trim()||t('team')+' '+(i+1),c:0})),i:0,turn:0,gone:[],steal:null,order:deal(S.n*S.rounds)});nextQ()},
 next(){S.i++;const solo=S.mode==='solo',end=S.i>=(solo?len():S.T.length*S.rounds);
   if(!solo){S.steal=null;S.turn=S.i%S.T.length}
   if(end){if(solo){const g=gain(S.c);if(!S.tr){const k=tierOf(S.st);lk=k+1;if(API){shared=tops[lk]||null;myRank=null}S.pass=S.c>=NEED[k];if(S.pass&&prof.level<=STAGES){prof.level++;S.up=(prof.level-1)%10===0}prof.t=prof.t.map((v,i)=>i===k?v+g:v)}prof.best=Math.max(prof.best,g);if(S.c){prof.p+=g;prof.at=Date.now()}keep();if(S.tr){due.push({code:S.tr.code,r:S.tr.r,c:S.c});save('mt-due',due);settle()}push()}inter('over')}
   else{nextQ();if(!solo&&S.i%10===0&&S.T.length*S.rounds-S.i>=5)inter('q')}},
 half(){keep2('half')},
-vote(){aid().push('vote');const q=S.q,w=mix([1,2,3].filter(o=>!q.hide.includes(o))),low=mix([10,15]);
+vote(){aid().push('vote');keep();const q=S.q,w=mix([1,2,3].filter(o=>!q.hide.includes(o))),low=mix([10,15]);
   // إجابتان متقاربتان: الصحيحة وواحدة خاطئة، والبقية 10% و15%. الصحيحة تتقدم غالبًا لا دائمًا
   const v={};w.slice(1).forEach((o,i)=>v[o]=low[i]);const left=100-Object.values(v).reduce((a,b)=>a+b,0),d=1+(Math.random()*3|0),hi=Math.ceil(left/2)+d-(left%2?1:0),top=Math.random()<.65;
-  v[0]=top?hi:left-hi;v[w[0]]=left-v[0];q.vote=v},time(){S.help.push('time');S.q.left+=15;S.q.total=Math.max(S.q.total,S.q.left)},
-swap(){const id=pick(null,META[S.q.id][1]);if(id==null)return;S.help.push('swap');ask(id,20)}
+  v[0]=top?hi:left-hi;v[w[0]]=left-v[0];q.vote=v},time(){aid().push('time');keep();S.q.left+=15;S.q.total=Math.max(S.q.total,S.q.left)},
+swap(){const id=pick(null,META[S.q.id][1]);if(id==null)return;aid().push('swap');keep();ask(id,20)}
 };
 // حفظ الاسم، ثم إرسال النقاط إلى اللائحة المشتركة إن كانت متاحة
 const setName=v=>{const n=v.replace(/\s+/g,' ').trim().slice(0,16);if(!n)return;if(players.some(x=>x!==prof&&x.n.toLowerCase()===n.toLowerCase())){lbErr='used'}else if(unsafe(n)){lbErr='bad'}else{lbErr='';prof.n=n;keep();push()}draw()};
