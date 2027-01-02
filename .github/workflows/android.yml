@@ -20,9 +20,9 @@ jobs:
       # التطبيق يقرأ الإعلانات من ads.json في هذا المستودع، ويلزم أن يكون المستودع عامًا
       - run: |
           cp ads.json www/ads.json
-          sed -i "s#adsUrl:'[^']*'#adsUrl:'https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}/ads.json'#" www/config.js
-          sed -i "s#inviteUrl:'[^']*'#inviteUrl:'https://aalahmari27-cyber.github.io/path-to-a-million/'#" www/config.js
-          grep -q "raw.githubusercontent.com" www/config.js && grep -q "api:{url:" www/config.js
+          sed -i "s#adsUrl:'[^']*'#adsUrl:'https://climbrain.com/ads.json'#" www/config.js
+          sed -i "s#inviteUrl:'[^']*'#inviteUrl:'https://climbrain.com/'#" www/config.js
+          grep -q "climbrain.com/ads.json" www/config.js && grep -q "api:{url:" www/config.js
       - run: npm ci
       - run: npx cap sync android
       - run: chmod +x gradlew && ./gradlew assembleDebug

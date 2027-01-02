@@ -4,7 +4,7 @@
 - `ads.json` الإعلانات المعروضة في التطبيق، مع صورها. دون اتصال تظهر آخر إعلانات محمّلة.
 - `www/questions.js` الأسئلة والواجهة بكل اللغات.
 - `www/hero.jpg` الصورة الرئيسية، تصوير Sylvain Mauroux من Unsplash (m6wbWMF6p9s). ذكر المصدر غير ملزم، واحتفظ برابط الصورة وترخيصها.
-- الاسم Climbrain في كل اللغات، وبالعربية «كلايمبرين». الجملة التي تحته تتغير مع اللغة. اسم التطبيق في المتجر: Climbrain وحده (كلايمبرين بالعربية)، والعبارة «الطريق إلى المليون» عنوان فرعي (نص `sub` من `questions.js`). رقم التطبيق الداخلي باق كما هو: com.pathtoamillion.game.
+- الاسم Climbrain في كل اللغات، ومنها العربية. الجملة التي تحته تتغير مع اللغة. اسم التطبيق في المتجر: Climbrain وحده، والعبارة «الطريق إلى المليون» عنوان فرعي (نص `sub` من `questions.js`). رقم التطبيق الداخلي باق كما هو: com.pathtoamillion.game.
 - `android/` و`ios/` مشروعا المنصتين، مع الأيقونة وشاشة البداية.
 - معرّف التطبيق `com.pathtoamillion.game`. لا يمكن تغييره بعد النشر، فغيّره قبله إن أردت.
 
@@ -32,7 +32,7 @@
 **إعلانات الفيديو:** أنشئ مجلد `ads` بجانب `ads.json` في GitHub، وارفع فيه ملفات الفيديو بالأسماء التي تظهر لك بعد النسخ. يُحمّل التطبيق الفيديو مرة واحدة ويحفظه، فيظهر بعد المرحلة دون انتظار ودون اتصال.
 
 ## نصوص المتجر
-**الاسم:** Climbrain (بالعربية: كلايمبرين). **العنوان الفرعي:** Road to a Million (الطريق إلى المليون)
+**الاسم:** Climbrain. **العنوان الفرعي:** Road to a Million (الطريق إلى المليون)
 
 **الوصف القصير:** 10 أسئلة من السهل إلى الصعب، بـ12 لغة. هل تصل إلى المليون؟
 
@@ -46,11 +46,11 @@
 
 **الترتيب العالمي ومحادثة الفريق:** يعملان على مشروع Supabase باسم `path-to-a-million`، وعنوانه ومفتاحه العام في `www/config.js`. نسخة من بنية الخادم في `server/schema.sql` ثم `server/002_world_teams.sql` ثم `server/003_ads.sql` ثم `server/004_country.sql` ثم `server/005_ad_dates.sql` ثم `server/008_ad_geo.sql` ثم `server/009_ad_country.sql`. لا تضع مفتاح `service_role` أو `secret` في التطبيق أبدًا.
 
-**سياسة الخصوصية:** https://aalahmari27-cyber.github.io/path-to-a-million/privacy.html (الملف `web/privacy.html`). ضع بريدك في `email` داخل `ads.json` ليظهر فيها وفي صفحة المعلنين.
+**سياسة الخصوصية:** https://climbrain.com/privacy.html (الملف `web/privacy.html`). ضع بريدك في `email` داخل `ads.json` ليظهر فيها وفي صفحة المعلنين.
 
 
 ## نسخة الويب
-https://aalahmari27-cyber.github.io/path-to-a-million/ تُنشر تلقائيًا بعد كل تعديل. ملفاتها الإضافية في `web/`.
+https://climbrain.com/ تُنشر تلقائيًا بعد كل تعديل. ملفاتها الإضافية في `web/`.
 
 ## الإعلانات الذاتية
 المعلن يرسل إعلانه من `web/advertise.html`. تفحصه وظيفة `server/ads/index.ts` بـClaude، ثم يدفع لدى ميسّر، ثم يُنشر شهرًا واحدًا من وقت تأكيد الدفع. تعمل بعد إضافة السرّين `ANTHROPIC_API_KEY` و`MOYASAR_SECRET_KEY` في لوحة Supabase، ثم فتح الاستقبال: `update game.ad_conf set open=true`. النصوص باللغات الـ12 في `web/ads-i18n.js`. المساحات تُحسب لكل دولة، وأوروبا سوق واحدة. لرفع السعر: `update game.ad_spaces set price=99 where space='home'` ويظهر في الموقع فورًا، ولا يغيّر الطلبات السابقة. لإيقاف إعلان: `update game.ad_orders set st='stopped' where id='...'`.

@@ -225,7 +225,7 @@ const nameBox=()=>`<form class="nm" data-name>${nameF(prof.n,`aria-label="${t('n
 // قواعد App Store (البند 3.1.3 g) تمنع بيع إعلانات التطبيق خارج نظام Apple، لذلك يختفي الزر في تطبيق آيفون من المتجر
 const IOS=window.Capacitor?.getPlatform?.()==='ios';
 // صفحة المعلنين الخارجية، ملفها web/advertise.html في المستودع
-const ADV=APP?.advUrl||'https://aalahmari27-cyber.github.io/path-to-a-million/advertise.html';
+const ADV=APP?.advUrl||'https://climbrain.com/advertise';
 const INV=APP?(APP.inviteUrl||''):'https://claude.ai/artifact/DEGB4pSdG26Le7675YDaDz';
 const invText=()=>[prof.best?t('msg',fmt(prof.best)):t('invm'),team&&uid?t('invc',team):'',INV].filter(Boolean).join('\n');
 const nat=()=>window.Capacitor?.isNativePlatform?.()&&window.Capacitor.Plugins?.Share?o=>window.Capacitor.Plugins.Share.share(o):navigator.share?o=>navigator.share(o):null;

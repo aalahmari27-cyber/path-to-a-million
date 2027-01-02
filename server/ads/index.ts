@@ -1,7 +1,7 @@
 // وظيفة الإعلانات على خادم Supabase: تفحص الإعلان بـClaude، وتنشئ الفاتورة، وتتأكد من الدفع من بوابة «ميسّر» نفسها، ثم تنشر.
 // الأسرار تُحفظ في لوحة Supabase فقط: ANTHROPIC_API_KEY و MOYASAR_SECRET_KEY
 const E = (k: string, d = "") => Deno.env.get(k) || d;
-const SB = E("SUPABASE_URL"), KEY = E("SUPABASE_SERVICE_ROLE_KEY"), PAGE = E("ADS_PAGE", "https://aalahmari27-cyber.github.io/path-to-a-million/advertise.html");
+const SB = E("SUPABASE_URL"), KEY = E("SUPABASE_SERVICE_ROLE_KEY"), PAGE = E("ADS_PAGE", "https://climbrain.com/advertise");
 const AI = E("ANTHROPIC_URL", "https://api.anthropic.com"), MY = E("MOYASAR_URL", "https://api.moyasar.com");
 const H = { "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,apikey,content-type", "access-control-allow-methods": "POST,OPTIONS", "content-type": "application/json" };
 const out = (v: unknown, s = 200) => new Response(JSON.stringify(v), { status: s, headers: H });
