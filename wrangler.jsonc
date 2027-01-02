@@ -1,0 +1,11 @@
+{
+  // استضافة climbrain.com على Cloudflare. تُنشر تلقائيًا بعد كل تعديل
+  "name": "climbrain",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "bash web/build.sh https://climbrain.com/ ${WORKERS_CI_COMMIT_SHA:-local}" },
+  "assets": { "directory": "./_site", "not_found_handling": "none" },
+  "routes": [
+    { "pattern": "climbrain.com", "custom_domain": true },
+    { "pattern": "www.climbrain.com", "custom_domain": true }
+  ]
+}

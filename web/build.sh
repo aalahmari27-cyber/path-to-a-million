@@ -2,7 +2,7 @@
 # يجهّز نسخة الويب في المجلد _site. الاستخدام: web/build.sh <رابط الموقع> <رقم النشر>
 set -euo pipefail
 rm -rf _site && mkdir _site
-cp www/index.html www/questions.js www/music.js www/config.js www/hero.jpg web/manifest.webmanifest web/sw.js web/advertise.html web/ads-i18n.js web/privacy.html web/icon-*.png ads.json _site/
+cp www/index.html www/questions.js www/music.js www/config.js www/hero.jpg web/manifest.webmanifest web/sw.js web/advertise.html web/ads-i18n.js web/privacy.html web/icon-*.png web/_headers ads.json _site/
 cp -r www/fonts _site/fonts
 # حزم الأسئلة الجديدة، بعد فحصها
 node web/packs/check.mjs
@@ -19,4 +19,8 @@ h=h.replace('<title>',t+'<title>',1)
 h=h.replace('</body>',s+'</body>',1) if '</body>' in h else h+s
 open(p,'w',encoding='utf8').write(h)
 P
+# العنوان الذي يبدأ بـ www يحوّل إلى العنوان الأساسي حتى لا ينقسم ملف اللاعب بينهما
+for f in index advertise privacy; do
+  sed -i "0,/<title>/s#<title>#<script>if(location.hostname.startsWith('www.'))location.replace(location.href.replace('//www.','//'))</script><title>#" _site/$f.html
+done
 grep -q "api:{url:" _site/config.js

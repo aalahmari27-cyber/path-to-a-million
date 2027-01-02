@@ -1,0 +1,8 @@
+/packs/*
+  Access-Control-Allow-Origin: *
+/ads/*
+  Access-Control-Allow-Origin: *
+/ads.json
+  Access-Control-Allow-Origin: *
+/sw.js
+  Cache-Control: no-cache
