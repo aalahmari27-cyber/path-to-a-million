@@ -44,7 +44,7 @@
 
 **رابط الدعوة:** ضع رابط التطبيق في المتجر في `inviteUrl` داخل `www/config.js`، فيُضاف إلى رسالة دعوة الأصدقاء. ما دام فارغًا تُرسل الدعوة نصًا بلا رابط.
 
-**الترتيب العالمي ومحادثة الفريق:** يعملان على مشروع Supabase باسم `path-to-a-million`، وعنوانه ومفتاحه العام في `www/config.js`. نسخة من بنية الخادم في `server/schema.sql` ثم `server/002_world_teams.sql` ثم `server/003_ads.sql`. لا تضع مفتاح `service_role` أو `secret` في التطبيق أبدًا.
+**الترتيب العالمي ومحادثة الفريق:** يعملان على مشروع Supabase باسم `path-to-a-million`، وعنوانه ومفتاحه العام في `www/config.js`. نسخة من بنية الخادم في `server/schema.sql` ثم `server/002_world_teams.sql` ثم `server/003_ads.sql` ثم `server/004_country.sql`. لا تضع مفتاح `service_role` أو `secret` في التطبيق أبدًا.
 
 **سياسة الخصوصية:** https://aalahmari27-cyber.github.io/path-to-a-million/privacy.html (الملف `web/privacy.html`). ضع بريدك في `email` داخل `ads.json` ليظهر فيها وفي صفحة المعلنين.
 
